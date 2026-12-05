@@ -263,9 +263,25 @@ public class TelegramWebhookController : ControllerBase
     private async Task SendWelcomeAsync(string token, long chatId, CancellationToken cancellationToken)
     {
         var appUrl = (_configuration["Telegram:WebAppUrl"] ?? "https://tusa-7589f.web.app").TrimEnd('/');
-        var imageUrl = _configuration["Telegram:WelcomeImageUrl"];
-        if (string.IsNullOrWhiteSpace(imageUrl)) imageUrl = $"{appUrl}/tusa-avatar.svg";
-        var caption = "Привет! Это TUSA — афиша событий и мест Астаны. 🎉";
+
+        // Get events
+        var allEvents = _events.GetAll().ToList();
+        var pageSize = 5;
+        var events = allEvents.Take(pageSize).ToList();
+
+        // Build message with events
+        var text = $"🎉 Вот что происходит в Астане:\n\n";
+        foreach (var ev in events)
+        {
+            text += $"🎯 <b>{ev.Title}</b>\n";
+            text += $"📅 {ev.Date:dd.MM} ⏰ {ev.Time}\n";
+            text += $"📍 {ev.Place}\n";
+            if (ev.Price > 0) text += $"💰 {ev.Price:N0}₸\n";
+            text += "\n";
+        }
+
+        text += $"...и ещё {allEvents.Count - events.Count} событий! 👇";
+
         var replyMarkup = new
         {
             inline_keyboard = new object[][]
@@ -277,31 +293,16 @@ public class TelegramWebhookController : ControllerBase
 
         try
         {
-            using var response = await _clients.CreateClient().PostAsJsonAsync(
-                $"https://api.telegram.org/bot{token}/sendPhoto",
-                new { chat_id = chatId, photo = imageUrl, caption, reply_markup = replyMarkup },
+            await _clients.CreateClient().PostAsJsonAsync(
+                $"https://api.telegram.org/bot{token}/sendMessage",
+                new { chat_id = chatId, text, reply_markup = replyMarkup, parse_mode = "HTML" },
                 cancellationToken);
-            if (response.IsSuccessStatusCode)
-            {
-                var result = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken);
-                if (result.ValueKind == JsonValueKind.Object && result.TryGetProperty("ok", out var ok) && ok.ValueKind == JsonValueKind.True)
-                    return;
-            }
         }
-        catch (HttpRequestException)
+        catch (Exception ex)
         {
-            // Fall back to a text-only greeting if the image endpoint is temporarily unavailable.
+            _logger.LogWarning(ex, "Failed to send welcome message");
+            await SendMessageAsync(token, chatId, "👋 Привет! Добро пожаловать в TUSA", cancellationToken);
         }
-        catch (JsonException)
-        {
-            // A malformed response should not prevent the text-only greeting.
-        }
-
-        await _clients.CreateClient().PostAsJsonAsync(
-            $"https://api.telegram.org/bot{token}/sendMessage",
-            new { chat_id = chatId, text = caption, reply_markup = replyMarkup },
-            cancellationToken);
-    }
 
     private async Task LogAndForwardMessageAsync(long updateId, TelegramMessage message, CancellationToken cancellationToken)
     {
