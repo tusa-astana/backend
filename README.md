@@ -1,6 +1,6 @@
-# TUSA backend
+# Astana Party backend
 
-API для [TUSA](https://tusa-astana.github.io/yessken.github.io/) — Telegram Mini App с каталогом событий Астаны, RSVP, интерес-группами и инструментами организатора.
+API для [Astana Party](https://tusa-7589f.web.app/) — Telegram Mini App с каталогом событий Астаны, RSVP, интерес-группами и инструментами организатора.
 
 Публичный каталог и участие бесплатны. TUSA не продаёт вход на офлайн-мероприятия; Stars используются только для цифровых сервисов внутри бота (когда checkout включён).
 

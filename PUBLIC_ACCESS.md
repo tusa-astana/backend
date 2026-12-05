@@ -62,7 +62,7 @@ apiUrl: 'https://api.example.kz'
 
 ## CORS
 
-Backend уже разрешает `https://tusa-astana.github.io` (и старый `https://yessken.github.io`). Если появится другой frontend-домен, добавь его через переменную:
+Backend уже разрешает `https://tusa-7589f.web.app`, `https://tusa-7589f.firebaseapp.com`, `https://tusa-astana.github.io` и `https://yessken.github.io`. Если появится другой frontend-домен, добавь его через переменную:
 
 ```powershell
 $env:Cors__Origins__2 = 'https://another-frontend.example'

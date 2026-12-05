@@ -10,7 +10,7 @@ if (-not (Get-Command cloudflared -ErrorAction SilentlyContinue)) {
 }
 
 $env:PORT = '5001'
-$env:Cors__Origins__0 = 'https://tusa-astana.github.io'
+$env:Cors__Origins__0 = 'https://tusa-7589f.web.app'
 
 Write-Host "Starting TUSA API on http://localhost:5001"
 Write-Host "Public URL must point to this machine: $publicApiUrl"
