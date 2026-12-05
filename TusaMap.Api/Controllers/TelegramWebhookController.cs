@@ -265,13 +265,13 @@ public class TelegramWebhookController : ControllerBase
         var appUrl = (_configuration["Telegram:WebAppUrl"] ?? "https://tusa-7589f.web.app").TrimEnd('/');
         var imageUrl = _configuration["Telegram:WelcomeImageUrl"];
         if (string.IsNullOrWhiteSpace(imageUrl)) imageUrl = $"{appUrl}/tusa-avatar.svg";
-        var caption = "Привет! Это TUSA — афиша событий и мест Астаны. Поддержать разработку можно командой /donate.";
+        var caption = "Привет! Это TUSA — афиша событий и мест Астаны. 🎉";
         var replyMarkup = new
         {
             inline_keyboard = new object[][]
             {
-                [new { text = "Открыть афишу TUSA", web_app = new { url = $"{appUrl}/events" } }],
-                [new { text = "Поддержать разработчика ⭐", callback_data = "donate_menu" }],
+                [new { text = "🌍 Астана здесь", web_app = new { url = $"{appUrl}/events" } }],
+                [new { text = "📱 Открыть приложение", web_app = new { url = appUrl } }],
             }
         };
 
