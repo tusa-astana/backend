@@ -98,7 +98,7 @@ public class EventsController : ControllerBase
     public ActionResult<EventGoingResponse> ToggleGoing(string id, [FromHeader(Name = "X-Telegram-Init-Data")] string? initData)
     {
         var user = _telegramAuth.ValidateInitData(initData);
-        if (user is null) return Unauthorized("Откройте TUSA из Telegram, чтобы отметить участие.");
+        if (user is null) return Unauthorized("Откройте Astana Party из Telegram, чтобы отметить участие.");
         var eventItem = GetPubliclyAvailableEvent(id);
         if (eventItem is null) return NotFound();
         if (eventItem.IsDemo) return BadRequest("Для демонстрационных событий отметка участия отключена.");
@@ -292,7 +292,7 @@ public class CreateEventRequest : IValidatableObject
         if (string.IsNullOrWhiteSpace(TicketUrl) && !string.IsNullOrWhiteSpace(TicketSellerName))
             yield return new ValidationResult("TicketSellerName requires a ticket URL.", [nameof(TicketUrl)]);
         if (string.IsNullOrWhiteSpace(OrganizerEmail) && string.IsNullOrWhiteSpace(OrganizerPhone))
-            yield return new ValidationResult("Укажите email или телефон, чтобы TUSA могла связаться по заявке.", [nameof(OrganizerEmail), nameof(OrganizerPhone)]);
+            yield return new ValidationResult("Укажите email или телефон, чтобы Astana Party могла связаться по заявке.", [nameof(OrganizerEmail), nameof(OrganizerPhone)]);
     }
 }
 

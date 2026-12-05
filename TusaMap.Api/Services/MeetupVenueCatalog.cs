@@ -34,7 +34,7 @@ public sealed class CuratedAstanaVenueCatalog : IMeetupVenueCatalog
     [
         // The name was requested by the app owner; exact location and current photos stay on the linked venue page until licensed assets are supplied.
         new("bourbon-street-astana", "Bourbon Street Bar", "bar", "ул. Ахмет Байтурсынулы, 23Б", 51.123091, 71.480573, null, null,
-            "https://2gis.kz/astana/firm/70000001041001203", true, "Выбор TUSA", null, null,
+            "https://2gis.kz/astana/firm/70000001041001203", true, "Выбор Astana Party", null, null,
             "https://www.instagram.com/bourbon.street.tse/", "https://www.instagram.com/reel/DdCF13PuQ2_/"),
         new("2gis-70000001052643507", "Мята", "lounge", "пр. Кабанбай батыра, 46", 51.115561, 71.413122, null, null, "https://2gis.kz/astana/firm/70000001052643507"),
         new("2gis-70000001109602205", "Afra", "bar", "ул. Гейдара Алиева, 16", 51.089861, 71.409856, null, null, "https://2gis.kz/astana/firm/70000001109602205"),

@@ -127,7 +127,7 @@ public sealed class InterestsController(
         [FromBody] CreateInterestCommunityRequest request, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы предложить сообщество.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы предложить сообщество.");
         if (identity.IsBot) return Forbid();
         if (users.Upsert(identity).IsSuspended) return Forbid();
 
@@ -191,7 +191,7 @@ public sealed class InterestsController(
         string interestId, [FromBody] CreateInterestGatheringRequest request, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы предложить встречу.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы предложить встречу.");
         if (identity.IsBot) return Forbid();
         if (catalog.Find(interestId) is null) return NotFound("Такого интереса нет в каталоге.");
         var user = users.Upsert(identity);
@@ -271,7 +271,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> JoinGathering(string interestId, string gatheringId, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы записаться.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы записаться.");
         if (identity.IsBot) return Forbid();
         var user = users.Upsert(identity);
         if (user.IsSuspended) return Forbid();
@@ -316,7 +316,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> MarkGatheringNotificationRead(string interestId, string gatheringId, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы открыть уведомление.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы открыть уведомление.");
         if (identity.IsBot) return Forbid();
         var currentUser = await db.Users.AsNoTracking().FirstOrDefaultAsync(item => item.TelegramUserId == identity.Id, cancellationToken);
         if (currentUser?.IsSuspended == true) return Forbid();
@@ -340,7 +340,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> LeaveGathering(string interestId, string gatheringId, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы отменить запись.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы отменить запись.");
         var attendance = await db.InterestGatheringAttendances.FindAsync([gatheringId, identity.Id], cancellationToken);
         if (attendance is not null)
         {
@@ -358,7 +358,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> CancelGathering(string interestId, string gatheringId, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы отменить встречу.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы отменить встречу.");
         if (identity.IsBot) return Forbid();
         var user = users.Upsert(identity);
         if (user.IsSuspended) return Forbid();
@@ -383,7 +383,7 @@ public sealed class InterestsController(
     {
         if (catalog.Find(interestId) is null) return NotFound();
         var current = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (current is null) return Unauthorized("Открой TUSA внутри Telegram.");
+        if (current is null) return Unauthorized("Открой Astana Party внутри Telegram.");
         var currentUser = await db.Users.AsNoTracking().FirstOrDefaultAsync(user => user.TelegramUserId == current.Id, cancellationToken);
         if (currentUser?.IsSuspended == true) return Forbid();
         var isMember = await db.InterestGroupMemberships.AnyAsync(
@@ -411,7 +411,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> Join(string interestId, [FromBody] SetInterestMembershipRequest request, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы присоединиться.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы присоединиться.");
         if (identity.IsBot) return Forbid();
         if (catalog.Find(interestId) is null) return NotFound("Такого интереса нет в каталоге.");
         var user = users.Upsert(identity);
@@ -437,7 +437,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> SetGatheringNotifications(string interestId, [FromBody] SetGatheringNotificationRequest request, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы изменить уведомления.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы изменить уведомления.");
         if (identity.IsBot) return Forbid();
         var user = users.Upsert(identity);
         if (user.IsSuspended) return Forbid();
@@ -453,7 +453,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> Leave(string interestId, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы выйти из группы.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы выйти из группы.");
         var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(5)).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         var hostsUpcomingGathering = await db.InterestGatherings.AnyAsync(item =>
             item.InterestId == interestId && item.HostTelegramUserId == identity.Id &&
@@ -486,7 +486,7 @@ public sealed class InterestsController(
     public async Task<IActionResult> Report(string interestId, [FromBody] CreateInterestReportRequest request, CancellationToken cancellationToken)
     {
         var identity = auth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (identity is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы отправить жалобу.");
+        if (identity is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы отправить жалобу.");
         if (identity.IsBot) return Forbid();
         if (catalog.Find(interestId) is null || !ReportReasons.Contains(request.Reason)) return BadRequest("Проверь интерес и причину жалобы.");
         if (request.TargetTelegramUserId == identity.Id) return BadRequest("Нельзя пожаловаться на себя.");

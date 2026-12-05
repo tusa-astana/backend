@@ -45,7 +45,7 @@ public class TicketsStore : ITicketsStore
         ticket.PaymentStatus = "paid";
         ticket.TelegramPaymentChargeId = telegramPaymentChargeId;
         ticket.ProviderPaymentChargeId = providerPaymentChargeId;
-        ticket.QrCode ??= "TUSA-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+        ticket.QrCode ??= "Astana Party-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         _db.SaveChanges();
         return ticket;
     }

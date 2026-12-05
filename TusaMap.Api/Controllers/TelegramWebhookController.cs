@@ -61,7 +61,7 @@ public class TelegramWebhookController : ControllerBase
                 var details = argument[..Math.Min(argument.Length, 500)];
                 var notified = await _telegramBot.NotifyAdminsOfPaymentSupportAsync(message.From.Id, details, cancellationToken);
                 await SendMessageAsync(token, message.Chat.Id,
-                    notified ? "Запрос передан команде TUSA. Мы ответим в этом чате." : "Не удалось передать запрос команде. Попробуйте позже или напишите организатору события.",
+                    notified ? "Запрос передан команде Astana Party. Мы ответим в этом чате." : "Не удалось передать запрос команде. Попробуйте позже или напишите организатору события.",
                     cancellationToken);
             }
         }
@@ -151,7 +151,7 @@ public class TelegramWebhookController : ControllerBase
                 ? "Продвижение недоступно или сумма/условия не совпадают. Счёт не подтверждён; оплата не выполнена."
                 : query.InvoicePayload.StartsWith("donation:", StringComparison.OrdinalIgnoreCase)
                     ? "Донат недоступен или сумма не совпадает. Счёт не подтверждён; оплата не выполнена."
-                    : "Оплата офлайн-билетов в TUSA отключена. Для вопросов по уже оформленному заказу используйте /paysupport.";
+                    : "Оплата офлайн-билетов в Astana Party отключена. Для вопросов по уже оформленному заказу используйте /paysupport.";
             var answer = valid
                 ? new { pre_checkout_query_id = query.Id, ok = true, error_message = (string?)null }
                 : new { pre_checkout_query_id = query.Id, ok = false, error_message = (string?)errorMessage };
@@ -197,7 +197,7 @@ public class TelegramWebhookController : ControllerBase
                     else
                     {
                         await _telegramBot.NotifyAdminsOfPaymentSupportAsync(payerId, $"Не удалось автоматически вернуть Stars по устаревшему билету. Charge ID: {payment.TelegramPaymentChargeId}; заказ: {existing.Id}.", cancellationToken);
-                        await SendMessageAsync(token, payerId, "Офлайн-билет нельзя оплатить Stars. Автоматический возврат не подтвердился; команда TUSA получила запрос. Напишите /paysupport.", cancellationToken);
+                        await SendMessageAsync(token, payerId, "Офлайн-билет нельзя оплатить Stars. Автоматический возврат не подтвердился; команда Astana Party получила запрос. Напишите /paysupport.", cancellationToken);
                     }
                     return Ok();
                 }
@@ -214,7 +214,7 @@ public class TelegramWebhookController : ControllerBase
                         $"Оплата provider invoice пришла после истечения резерва или с несовпадающей суммой. Заказ: {existing.Id}; provider charge: {payment.ProviderPaymentChargeId ?? "не указан"}.",
                         cancellationToken);
                     await SendMessageAsync(token, payerId,
-                        "Платёж получен, но место уже нельзя подтвердить автоматически. Мы передали запрос команде TUSA для проверки и возврата через платёжного провайдера. Напишите /paysupport, если нужен номер заказа.",
+                        "Платёж получен, но место уже нельзя подтвердить автоматически. Мы передали запрос команде Astana Party для проверки и возврата через платёжного провайдера. Напишите /paysupport, если нужен номер заказа.",
                         cancellationToken);
                     return Ok();
                 }
@@ -236,14 +236,14 @@ public class TelegramWebhookController : ControllerBase
     private async Task StartEventPaymentAsync(string token, TelegramMessage message, string eventId, CancellationToken cancellationToken)
     {
         await SendMessageAsync(token, message.Chat.Id,
-            "TUSA не продаёт билеты на офлайн-события и не принимает оплату за вход. Уточните условия участия у организатора. Напишите /terms или /paysupport.",
+            "Astana Party не продаёт билеты на офлайн-события и не принимает оплату за вход. Уточните условия участия у организатора. Напишите /terms или /paysupport.",
             cancellationToken);
     }
 
     private async Task AcceptTicketTermsAndInvoiceAsync(string token, TelegramCallbackQuery callback, string eventId, CancellationToken cancellationToken)
     {
         await SendMessageAsync(token, callback.Message!.Chat.Id,
-            "TUSA не продаёт билеты на офлайн-события. Заказ и списание не создавались.", cancellationToken);
+            "Astana Party не продаёт билеты на офлайн-события. Заказ и списание не создавались.", cancellationToken);
     }
 
     private async Task SendTermsAsync(string token, long chatId, CancellationToken cancellationToken)
@@ -251,8 +251,8 @@ public class TelegramWebhookController : ControllerBase
         var termsUrl = _configuration["Telegram:TermsUrl"];
         if (string.IsNullOrWhiteSpace(termsUrl))
             termsUrl = $"{_configuration["Telegram:WebAppUrl"]?.TrimEnd('/')}/terms";
-        var text = $"Условия TUSA\n\n" +
-                   "TUSA помогает находить события и отмечать интерес, но не продаёт офлайн-билеты и не принимает оплату за вход. Отметка участия не является билетом или бронированием.\n\n" +
+        var text = $"Условия Astana Party\n\n" +
+                   "Astana Party помогает находить события и отмечать интерес, но не продаёт офлайн-билеты и не принимает оплату за вход. Отметка участия не является билетом или бронированием.\n\n" +
                    "Добровольная поддержка разработчика через /donate — это не оплата события и не покупка функции. Сумма выбирается вами, товар или услуга не выдаются; вопросы и возвраты — через /paysupport.\n\n" +
                    "Цифровое промо события, если оно включено, оплачивается только Telegram Stars после показа цены и подтверждения условий. Оно не гарантирует охват, RSVP или продажу билетов; билеты продаёт указанный внешний дистрибьютор. Вопросы по оплате и возврату — через /paysupport.\n\n" +
                    "Organizer Pro — отдельная цифровая услуга внутри Telegram. Если подписка включена, цена и условия показываются до оплаты; вопросы и возвраты — через /paysupport.\n\n" +
@@ -301,7 +301,7 @@ public class TelegramWebhookController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Failed to send welcome message");
-            await SendMessageAsync(token, chatId, "👋 Привет! Добро пожаловать в TUSA", cancellationToken);
+            await SendMessageAsync(token, chatId, "👋 Привет! Добро пожаловать в Astana Party", cancellationToken);
         }
 
     private async Task LogAndForwardMessageAsync(long updateId, TelegramMessage message, CancellationToken cancellationToken)
@@ -482,7 +482,7 @@ public class TelegramWebhookController : ControllerBase
         ev.FeaturedUntilUtc = expiresAt;
         _db.FunnelEvents.Add(new FunnelEvent { Name = "promotion_paid", EventId = campaign.EventId });
         await _db.SaveChangesAsync(cancellationToken);
-        await SendMessageAsync(token, chatId, "Stars-платёж подтверждён. Промо отмечено в TUSA до даты события; билеты продаёт указанный внешний дистрибьютор.", cancellationToken);
+        await SendMessageAsync(token, chatId, "Stars-платёж подтверждён. Промо отмечено в Astana Party до даты события; билеты продаёт указанный внешний дистрибьютор.", cancellationToken);
         await _telegramBot.NotifyAdminsOfEventPromotionAsync(payerId, ev.Id, campaign.Id, totalAmount, cancellationToken);
     }
 
@@ -519,7 +519,7 @@ public class TelegramWebhookController : ControllerBase
         await _clients.CreateClient().PostAsJsonAsync($"https://api.telegram.org/bot{token}/sendMessage", new
         {
             chat_id = chatId,
-            text = "Спасибо, что хотите поддержать TUSA.\n\nЭто добровольный донат разработчику в Telegram Stars: он не открывает платные функции и не является оплатой офлайн-события. Выберите сумму или отправьте /donate 100 с числом от 1 до 2500. Вопросы и возвраты — через /paysupport.",
+            text = "Спасибо, что хотите поддержать Astana Party.\n\nЭто добровольный донат разработчику в Telegram Stars: он не открывает платные функции и не является оплатой офлайн-события. Выберите сумму или отправьте /donate 100 с числом от 1 до 2500. Вопросы и возвраты — через /paysupport.",
             reply_markup = new { inline_keyboard = buttons },
         }, cancellationToken);
     }
@@ -542,7 +542,7 @@ public class TelegramWebhookController : ControllerBase
         var response = await _clients.CreateClient().PostAsJsonAsync($"https://api.telegram.org/bot{token}/sendInvoice", new
         {
             chat_id = chatId,
-            title = "Поддержка TUSA",
+            title = "Поддержка Astana Party",
             description = "Добровольный донат разработчику. Не открывает функции и не оплачивает офлайн-события.",
             payload,
             provider_token = "",
@@ -556,7 +556,7 @@ public class TelegramWebhookController : ControllerBase
     private async Task ConfirmDonationAsync(string token, long chatId, long payerId, int stars, string chargeId, CancellationToken cancellationToken)
     {
         await SendMessageAsync(token, chatId,
-            $"Спасибо! Получили {stars} ⭐ на поддержку разработки TUSA. Это не подписка и не билет. Если нужен возврат — /paysupport.",
+            $"Спасибо! Получили {stars} ⭐ на поддержку разработки Astana Party. Это не подписка и не билет. Если нужен возврат — /paysupport.",
             cancellationToken);
         await _telegramBot.NotifyAdminsOfDonationAsync(payerId, stars, chargeId, cancellationToken);
     }
@@ -633,7 +633,7 @@ public class TelegramWebhookController : ControllerBase
         var response = await _clients.CreateClient().PostAsJsonAsync($"https://api.telegram.org/bot{token}/sendInvoice", new
         {
             chat_id = chatId,
-            title = "TUSA Organizer Pro",
+            title = "Astana Party Organizer Pro",
             description = "Доступ к заказам, аналитике и инструментам организатора на 30 дней.",
             payload,
             provider_token = "",
@@ -659,7 +659,7 @@ public class TelegramWebhookController : ControllerBase
             await _db.SaveChangesAsync(cancellationToken);
         }
         var count = await _db.EventInterests.CountAsync(x => x.EventId == eventId, cancellationToken);
-        var reply = $"Добавил вас в список интересующихся событием ({count}). Это не билет и не бронирование. TUSA не принимает оплату за офлайн-вход; уточняйте условия участия у организатора.";
+        var reply = $"Добавил вас в список интересующихся событием ({count}). Это не билет и не бронирование. Astana Party не принимает оплату за офлайн-вход; уточняйте условия участия у организатора.";
         await SendMessageAsync(token, message.Chat.Id, reply, cancellationToken);
     }
 

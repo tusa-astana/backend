@@ -31,8 +31,8 @@ public static class Tusa2026EventSeeder
             db.Events.Add(ev);
         }
 
-        ev.Title = "TUSA 2026";
-        ev.Description = "Вечер TUSA в Астане. Точный адрес будет отправлен в Telegram участникам с оплаченными билетами за 24 часа до начала.";
+        ev.Title = "Astana Party 2026";
+        ev.Description = "Вечер Astana Party в Астане. Точный адрес будет отправлен в Telegram участникам с оплаченными билетами за 24 часа до начала.";
         ev.Date = startAt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         ev.Time = startAt.ToString("HH:mm", CultureInfo.InvariantCulture);
         ev.Place = "Астана · адрес для участников за 24 часа";
@@ -43,10 +43,10 @@ public static class Tusa2026EventSeeder
         ev.Lat = 51.1694;
         ev.Lng = 71.4494;
         ev.Category = "вечеринка";
-        // Offline admission is outside TUSA's Stars-only product policy.
+        // Offline admission is outside Astana Party's Stars-only product policy.
         ev.Price = null;
         ev.ImageUrl = configuration["Events:Tusa2026:ImageUrl"] ?? "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=85";
-        ev.OrganizerName = "TUSA";
+        ev.OrganizerName = "Astana Party";
         ev.OrganizerTelegramId = 0;
         ev.Status = "approved";
         ev.IsDemo = false;

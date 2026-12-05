@@ -75,14 +75,14 @@ public class TicketsController : ControllerBase
     private ActionResult<Ticket> CreateOrder(PurchaseTicketRequest request, long userId)
     {
         return StatusCode(StatusCodes.Status410Gone,
-            "TUSA does not sell offline event admission or create ticket orders.");
+            "Astana Party does not sell offline event admission or create ticket orders.");
     }
 
     [HttpPost("quote")]
     public IActionResult Quote()
     {
         return StatusCode(StatusCodes.Status410Gone,
-            "TUSA does not quote or sell offline event tickets.");
+            "Astana Party does not quote or sell offline event tickets.");
     }
 
     [HttpPost("{id}/cancel")]

@@ -71,7 +71,7 @@ public sealed class AdminEventSourcesController(
             return BadRequest("Проверьте название, место, категорию и хобби.");
         if (interests.Find(candidate.HobbyId) is null || !string.Equals(hobbyId, candidate.HobbyId, StringComparison.Ordinal))
             return BadRequest("Хобби должно совпадать с проверенной категорией RSS-источника.");
-        if (interests.Find(hobbyId) is null) return BadRequest("Выберите хобби из каталога TUSA.");
+        if (interests.Find(hobbyId) is null) return BadRequest("Выберите хобби из каталога Astana Party.");
         var description = (request.Description ?? string.Empty).Trim();
         if (description.Length > 3000) return BadRequest("Описание не должно превышать 3000 символов.");
         if (description.Length > 0 && !request.DescriptionPermissionConfirmed)
@@ -156,7 +156,7 @@ public sealed class AdminEventSourcesController(
             if (title.Length is < 3 or > 120 || place.Length is < 2 or > 160 || category.Length is < 2 or > 80)
                 return BadRequest(new { candidateId = candidate.Id, error = "Проверьте название, место и категорию." });
             if (interests.Find(candidate.HobbyId) is null)
-                return BadRequest(new { candidateId = candidate.Id, error = "Хобби источника отсутствует в каталоге TUSA." });
+                return BadRequest(new { candidateId = candidate.Id, error = "Хобби источника отсутствует в каталоге Astana Party." });
 
             var description = (item.Description ?? string.Empty).Trim();
             if (description.Length > 3000)

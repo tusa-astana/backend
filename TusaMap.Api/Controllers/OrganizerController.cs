@@ -32,7 +32,7 @@ public class OrganizerController : ControllerBase
             available = enabled && stars > 0,
             stars = Math.Max(0, stars),
             durationDays = 30,
-            features = new[] { "Цифровые инструменты организатора внутри TUSA" }
+            features = new[] { "Цифровые инструменты организатора внутри Astana Party" }
         });
     }
 

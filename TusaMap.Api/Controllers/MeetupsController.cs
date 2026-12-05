@@ -95,7 +95,7 @@ public sealed class MeetupsController(
     public async Task<IActionResult> SetAttendance(string venueId, [FromBody] SetMeetupAttendanceRequest request, CancellationToken cancellationToken)
     {
         var user = telegramAuth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (user is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы отметить участие.");
+        if (user is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы отметить участие.");
         var meetupDate = ParseDate(request.Date);
         if (meetupDate is null || meetupDate < AstanaToday() || meetupDate > AstanaToday().AddDays(60))
             return BadRequest("Можно отметить участие только на сегодня или на дату в ближайшие 60 дней.");
@@ -135,7 +135,7 @@ public sealed class MeetupsController(
     public async Task<IActionResult> RemoveAttendance(string venueId, [FromQuery] string date, CancellationToken cancellationToken)
     {
         var user = telegramAuth.ValidateInitData(Request.Headers["X-Telegram-Init-Data"].ToString());
-        if (user is null) return Unauthorized("Открой TUSA внутри Telegram, чтобы убрать отметку.");
+        if (user is null) return Unauthorized("Открой Astana Party внутри Telegram, чтобы убрать отметку.");
         var meetupDate = ParseDate(date);
         if (meetupDate is null) return BadRequest("Дата должна быть в формате ГГГГ-ММ-ДД.");
         var dateText = meetupDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

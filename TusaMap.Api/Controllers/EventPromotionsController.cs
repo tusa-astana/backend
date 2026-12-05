@@ -116,7 +116,7 @@ public sealed class EventPromotionsController : ControllerBase
         {
             using var response = await _clients.CreateClient().PostAsJsonAsync($"https://api.telegram.org/bot{token}/createInvoiceLink", new
             {
-                title = "Продвижение события в TUSA",
+                title = "Продвижение события в Astana Party",
                 description = $"Помеченное промо события «{ev.Title}» до даты проведения. Билеты продаёт внешний дистрибьютор.",
                 payload,
                 provider_token = "",

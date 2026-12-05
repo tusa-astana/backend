@@ -141,7 +141,7 @@ public sealed class DailyAnalyticsReportWorker : BackgroundService
 
         var lines = new List<string>
         {
-            $"TUSA · ежедневная статистика · {dateText} (Астана)",
+            $"Astana Party · ежедневная статистика · {dateText} (Астана)",
             "Показатель                         | Действия",
             "-----------------------------------|---------",
         };

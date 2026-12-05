@@ -175,7 +175,7 @@ public sealed class EventSourceFeedWorker : BackgroundService
 
         var uri = new Uri(source.FeedUrl);
         using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        request.Headers.UserAgent.ParseAdd("TUSA-EventSourceReader/1.0 (+https://yessken.github.io/terms)");
+        request.Headers.UserAgent.ParseAdd("Astana Party-EventSourceReader/1.0 (+https://yessken.github.io/terms)");
         request.Headers.Accept.ParseAdd("application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9");
         using var response = await _clients.CreateClient("event-source-rss")
             .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
@@ -216,7 +216,7 @@ public sealed class EventSourceFeedWorker : BackgroundService
         {
             var builder = new UriBuilder(source.FeedUrl) { Query = $"page={page}&lang=ru&limit=12" };
             using var request = new HttpRequestMessage(HttpMethod.Get, builder.Uri);
-            request.Headers.UserAgent.ParseAdd("TUSA-EventSourceReader/1.0 (+https://yessken.github.io/terms)");
+            request.Headers.UserAgent.ParseAdd("Astana Party-EventSourceReader/1.0 (+https://yessken.github.io/terms)");
             request.Headers.Accept.ParseAdd("application/json");
             using var response = await _clients.CreateClient("event-source-rss")
                 .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);

@@ -41,7 +41,7 @@ public class TelegramBotService : ITelegramBotService
         var token = _configuration["Telegram:BotToken"];
         if (string.IsNullOrWhiteSpace(token) || ticket.TelegramUserId == 0) return;
 
-        var text = $"Билет TUSA подтверждён\n\n{ticket.EventTitle}\n{ticket.EventDate} · {ticket.EventPlace}\nКатегория: {ticket.TicketCategoryName}\nКоличество: {ticket.Quantity}\nКод билета: {ticket.QrCode}";
+        var text = $"Билет Astana Party подтверждён\n\n{ticket.EventTitle}\n{ticket.EventDate} · {ticket.EventPlace}\nКатегория: {ticket.TicketCategoryName}\nКоличество: {ticket.Quantity}\nКод билета: {ticket.QrCode}";
         var response = await _clients.CreateClient().PostAsJsonAsync(
             $"https://api.telegram.org/bot{token}/sendMessage",
             new { chat_id = ticket.TelegramUserId, text },
@@ -51,7 +51,7 @@ public class TelegramBotService : ITelegramBotService
     }
 
     public Task NotifyAdminsOfTicketSaleAsync(Ticket ticket, CancellationToken cancellationToken = default)
-        => NotifyAdminsAsync($"Новая оплата TUSA\nСобытие: {ticket.EventTitle}\nБилеты: {ticket.Quantity}\nСумма: {ticket.TotalAmount:N0} ₸\nTicket ID: {ticket.Id}", cancellationToken);
+        => NotifyAdminsAsync($"Новая оплата Astana Party\nСобытие: {ticket.EventTitle}\nБилеты: {ticket.Quantity}\nСумма: {ticket.TotalAmount:N0} ₸\nTicket ID: {ticket.Id}", cancellationToken);
 
     public Task NotifyAdminsOfSubscriptionAsync(long telegramUserId, int stars, CancellationToken cancellationToken = default)
         => NotifyAdminsAsync($"Новая оплата Organizer Pro\nTelegram ID: {telegramUserId}\nСумма: {stars} ⭐\nСрок: 30 дней", cancellationToken);
@@ -108,9 +108,9 @@ public class TelegramBotService : ITelegramBotService
         var token = _configuration["Telegram:BotToken"];
         if (string.IsNullOrWhiteSpace(token)) return;
         var appUrl = _configuration["Telegram:WebAppUrl"]?.TrimEnd('/');
-        var eventUrl = string.IsNullOrWhiteSpace(appUrl) ? "" : $"\n\nОткрыть TUSA: {appUrl}/events/{Uri.EscapeDataString(eventItem.Id)}";
+        var eventUrl = string.IsNullOrWhiteSpace(appUrl) ? "" : $"\n\nОткрыть Astana Party: {appUrl}/events/{Uri.EscapeDataString(eventItem.Id)}";
         var text = approved
-            ? $"Хорошие новости: событие «{eventItem.Title}» одобрено и опубликовано в TUSA.{eventUrl}"
+            ? $"Хорошие новости: событие «{eventItem.Title}» одобрено и опубликовано в Astana Party.{eventUrl}"
             : $"Заявка на событие «{eventItem.Title}» пока не одобрена. Напишите нам, если хотите уточнить детали или подать её повторно.";
         try
         {
@@ -234,7 +234,7 @@ public class TelegramBotService : ITelegramBotService
     {
         var token = _configuration["Telegram:BotToken"];
         if (string.IsNullOrWhiteSpace(token) || telegramUserId == 0) return false;
-        var text = $"Адрес события TUSA 2026\n\n{eventTitle}\n{date} · {time}\n\nМесто проведения: {address}\n\nЭто сообщение отправлено только пользователям с оплаченным билетом. Покажите билет/QR на входе.";
+        var text = $"Адрес события Astana Party 2026\n\n{eventTitle}\n{date} · {time}\n\nМесто проведения: {address}\n\nЭто сообщение отправлено только пользователям с оплаченным билетом. Покажите билет/QR на входе.";
         var response = await _clients.CreateClient().PostAsJsonAsync(
             $"https://api.telegram.org/bot{token}/sendMessage",
             new { chat_id = telegramUserId, text }, cancellationToken);
@@ -273,7 +273,7 @@ public class TelegramBotService : ITelegramBotService
                 menu_button = new
                 {
                     type = "web_app",
-                    text = "Открыть TUSA",
+                    text = "Открыть Astana Party",
                     web_app = new { url = webAppUrl },
                 },
             }, cancellationToken);
@@ -305,7 +305,7 @@ public class TelegramBotService : ITelegramBotService
             {
                 commands = new[]
                 {
-                    new { command = "start", description = "Открыть TUSA" },
+                    new { command = "start", description = "Открыть Astana Party" },
                     new { command = "donate", description = "Поддержать разработчика Stars" },
                     new { command = "terms", description = "Условия сервиса и покупки" },
                     new { command = "paysupport", description = "Помощь с оплатой и возвратом" },
