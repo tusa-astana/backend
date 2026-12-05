@@ -303,6 +303,7 @@ public class TelegramWebhookController : ControllerBase
             _logger.LogWarning(ex, "Failed to send welcome message");
             await SendMessageAsync(token, chatId, "👋 Привет! Добро пожаловать в Astana Party", cancellationToken);
         }
+    }
 
     private async Task LogAndForwardMessageAsync(long updateId, TelegramMessage message, CancellationToken cancellationToken)
     {
